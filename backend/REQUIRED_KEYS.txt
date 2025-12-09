@@ -1,0 +1,261 @@
+================================================================================
+                    REQUIRED KEYS - WHERE TO FILL THEM
+================================================================================
+
+📍 LOCATION: Create a file named ".env" in the "backend/" folder
+
+📁 File Path: backend/.env
+
+================================================================================
+                            REQUIRED KEYS
+================================================================================
+
+1. MONGODB_URI
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: MongoDB database connection string
+   
+   Where to get it:
+   - You already have: mongodb+srv://adminuser:<db_password>@cluster0.zoppp08.mongodb.net/
+   - Replace <db_password> with your actual MongoDB password
+   - Add /lost-and-found before the ?
+   
+   Format in .env:
+   MONGODB_URI=mongodb+srv://adminuser:YOUR_PASSWORD@cluster0.zoppp08.mongodb.net/lost-and-found?retryWrites=true&w=majority
+   
+   Example:
+   MONGODB_URI=mongodb+srv://adminuser:MyPass123@cluster0.zoppp08.mongodb.net/lost-and-found?retryWrites=true&w=majority
+
+
+2. JWT_SECRET
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: Secret key for authentication tokens
+   
+   Where to get it:
+   - Generate random string (32+ characters)
+   - Website: https://randomkeygen.com/
+   - Or use: any random string like "my-secret-key-12345-abcdefghijklmnop"
+   
+   Format in .env:
+   JWT_SECRET=your-random-secret-key-here
+   
+   Example:
+   JWT_SECRET=abc123xyz789def456ghi012jkl345mno678pqr
+
+
+3. CLOUDINARY_CLOUD_NAME
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: Cloudinary cloud name for file storage
+   
+   Where to get it:
+   - Website: https://cloudinary.com/
+   - Sign up for free account
+   - Go to Dashboard
+   - Copy "Cloud name" (e.g., "dabc123")
+   
+   Format in .env:
+   CLOUDINARY_CLOUD_NAME=your-cloud-name
+   
+   Example:
+   CLOUDINARY_CLOUD_NAME=dabc123
+
+
+4. CLOUDINARY_API_KEY
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: Cloudinary API key
+   
+   Where to get it:
+   - Same as above: https://cloudinary.com/ Dashboard
+   - Copy "API Key" (e.g., "123456789012345")
+   
+   Format in .env:
+   CLOUDINARY_API_KEY=your-api-key
+   
+   Example:
+   CLOUDINARY_API_KEY=123456789012345
+
+
+5. CLOUDINARY_API_SECRET
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: Cloudinary API secret
+   
+   Where to get it:
+   - Same as above: https://cloudinary.com/ Dashboard
+   - Copy "API Secret" (e.g., "abcdefghijklmnopqrstuvwxyz")
+   
+   Format in .env:
+   CLOUDINARY_API_SECRET=your-api-secret
+   
+   Example:
+   CLOUDINARY_API_SECRET=abcdefghijklmnopqrstuvwxyz123456
+
+
+6. GOOGLE_CLIENT_ID
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: Google OAuth Client ID for Google login
+   
+   Where to get it:
+   - Website: https://console.cloud.google.com/
+   - Create new project (or select existing)
+   - Go to "APIs & Services" → "Credentials"
+   - Click "Create Credentials" → "OAuth 2.0 Client ID"
+   - Application type: "Web application"
+   - Authorized redirect URIs: http://localhost:8080
+   - Copy "Client ID" (NOT the secret)
+   
+   Format in .env:
+   GOOGLE_CLIENT_ID=your-google-client-id
+   
+   Example:
+   GOOGLE_CLIENT_ID=123456789-abcdefghijklmnop.apps.googleusercontent.com
+
+
+================================================================================
+                            OPTIONAL KEYS
+================================================================================
+
+7. EMAIL_SERVICE (Optional)
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: Email service for sending notifications
+   Required: NO (notifications work without it via Socket.IO)
+   
+   Where to get it:
+   - For Gmail: Use "gmail"
+   - Get App Password from: https://myaccount.google.com/apppasswords
+   
+   Format in .env:
+   EMAIL_SERVICE=gmail
+   EMAIL_USER=your-email@gmail.com
+   EMAIL_PASS=your-16-digit-app-password
+   EMAIL_FROM=your-email@gmail.com
+
+
+8. PYTHON_AI_SERVICE_URL (Optional)
+   ──────────────────────────────────────────────────────────────────────────
+   What it is: URL of Python AI service for CCTV detection
+   Required: NO (fallback will be used if not provided)
+   
+   Format in .env:
+   PYTHON_AI_SERVICE_URL=http://localhost:8000
+
+
+================================================================================
+                    COMPLETE .env FILE TEMPLATE
+================================================================================
+
+Copy this into your backend/.env file and replace the values:
+
+───────────────────────────────────────────────────────────────────────────────
+
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:8080
+
+MONGODB_URI=mongodb+srv://adminuser:YOUR_PASSWORD@cluster0.zoppp08.mongodb.net/lost-and-found?retryWrites=true&w=majority
+
+JWT_SECRET=your-random-secret-key-here-123456789abcdefghijklmnopqrstuvwxyz
+JWT_EXPIRE=30d
+
+GOOGLE_CLIENT_ID=your-google-client-id-here
+
+CLOUDINARY_CLOUD_NAME=your-cloudinary-cloud-name
+CLOUDINARY_API_KEY=your-cloudinary-api-key
+CLOUDINARY_API_SECRET=your-cloudinary-api-secret
+
+EMAIL_SERVICE=gmail
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-gmail-app-password
+EMAIL_FROM=your-email@gmail.com
+
+PYTHON_AI_SERVICE_URL=http://localhost:8000
+
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+
+───────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+                            QUICK CHECKLIST
+================================================================================
+
+□ Created backend/.env file
+□ Added MONGODB_URI (replaced <db_password> with actual password)
+□ Added JWT_SECRET (random string)
+□ Added CLOUDINARY_CLOUD_NAME (from cloudinary.com)
+□ Added CLOUDINARY_API_KEY (from cloudinary.com)
+□ Added CLOUDINARY_API_SECRET (from cloudinary.com)
+□ Added GOOGLE_CLIENT_ID (from Google Cloud Console)
+□ (Optional) Added email credentials
+□ (Optional) Added Python AI service URL
+
+
+================================================================================
+                            WHERE TO GET EACH KEY
+================================================================================
+
+1. MONGODB_URI
+   → You already have the connection string
+   → Just replace <db_password> with your password
+   → Add /lost-and-found before the ?
+
+2. JWT_SECRET
+   → Generate at: https://randomkeygen.com/
+   → Or use any random 32+ character string
+
+3. CLOUDINARY (3 keys)
+   → Website: https://cloudinary.com/
+   → Sign up (free)
+   → Go to Dashboard
+   → Copy all 3 values
+
+4. GOOGLE_CLIENT_ID
+   → Website: https://console.cloud.google.com/
+   → Create OAuth 2.0 Client ID
+   → Copy Client ID (not secret)
+
+5. EMAIL (Optional)
+   → Gmail: https://myaccount.google.com/apppasswords
+   → Generate App Password
+
+6. PYTHON_AI_SERVICE_URL (Optional)
+   → Only if you have Python AI service running
+   → Default: http://localhost:8000
+
+
+================================================================================
+                            IMPORTANT NOTES
+================================================================================
+
+✓ File name must be exactly: .env (with the dot at the beginning)
+✓ File location: backend/.env (inside the backend folder)
+✓ No spaces around the = sign
+✓ Replace all placeholder values with actual values
+✓ Never commit .env file to Git (it contains secrets)
+✓ Keep your passwords and secrets secure
+
+
+================================================================================
+                            AFTER SETUP
+================================================================================
+
+Once you've created the .env file with all required keys:
+
+1. Open terminal
+2. Go to backend folder: cd backend
+3. Run: npm run dev
+4. You should see: ✅ MongoDB Connected
+5. Server will start on: http://localhost:5000
+
+
+================================================================================
+                            NEED HELP?
+================================================================================
+
+- Detailed MongoDB setup: See MONGODB_SETUP.md
+- Complete setup guide: See ENV_SETUP_GUIDE.md
+- Quick start: See QUICK_START.md
+- API documentation: See API_DOCUMENTATION.md
+
+
+================================================================================
+

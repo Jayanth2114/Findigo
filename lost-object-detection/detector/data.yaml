@@ -1,0 +1,8 @@
+train: ../datasets/detector/images/train
+val: ../datasets/detector/images/val
+nc: 1
+names: ['lost']
+
+
+
+
